@@ -1,0 +1,41 @@
+name: Build WordPress Plugin
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install & Test core
+        working-directory: ./packages/core
+        run: |
+          npm install
+          npm test
+
+      - name: Install & Build web-ui
+        working-directory: ./packages/web-ui
+        run: |
+          npm install
+          npm run build
+
+      - name: Create WordPress Plugin ZIP
+        working-directory: ./wp-plugin
+        run: zip -r ../interview-practice-plugin.zip interview-practice-plugin
+
+      - name: Upload Plugin ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: interview-practice-plugin-zip
+          path: interview-practice-plugin.zip
