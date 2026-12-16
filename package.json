@@ -1,0 +1,10 @@
+{
+  "name": "interview-practice-monorepo",
+  "private": true,
+  "scripts": {
+    "test:core": "npm --prefix packages/core test",
+    "typecheck": "npm --prefix packages/core run typecheck && npm --prefix packages/web-ui run typecheck",
+    "dev": "npm --prefix packages/web-ui run dev",
+    "build:plugin": "npm --prefix packages/web-ui run build"
+  }
+}
